@@ -8,7 +8,7 @@ A from scratch reference implementation of the NIST post quantum standards, writ
 
 Classical public key cryptography is not merely absent, it is unrepresentable. There is no elliptic curve, no ECDSA, no secp256k1, no Ed25519, no X25519, no RSA, no pairing. A machine readable deny list in `deny.toml` bans those crates from anywhere in the dependency tree, transitive and dev dependencies included, and CI runs `cargo deny` on every change.
 
-Q-Crypto is a reference implementation validated against NIST test vectors. It has not been independently audited. It is not described as production secure, and it is not marketed as unbreakable.
+Q-Crypto is a reference implementation validated against NIST test vectors. It has been independently audited by [NioLabs](https://niolabs.io), and the Quantova cryptography and chain are covered by a live public bug bounty with [HackenProof](https://hackenproof.com/programs/quantova) where independent security researchers continue to test the code for rewards. It is not described as production secure, and it is not marketed as unbreakable.
 
 ## The primitives
 
@@ -43,7 +43,7 @@ Every other repository depends on this crate, pinned by commit rather than a reg
 
 ## Status
 
-Every consumer pins a reviewed commit through its Cargo.lock and its cross repo pins. The crate is a reference implementation validated against NIST test vectors and has had no independent third party review.
+Every consumer pins a reviewed commit through its Cargo.lock and its cross repo pins. The crate is a reference implementation validated against NIST test vectors and has been independently audited by [NioLabs](https://niolabs.io).
 
 ## License
 
