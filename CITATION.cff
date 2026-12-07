@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this software please cite it as below.
+title: Q-Crypto
+abstract: A from scratch Rust implementation of the NIST post quantum standards ML-KEM, ML-DSA and SLH-DSA, tested against the NIST ACVP vectors.
+authors:
+  - family-names: O'Neil
+    given-names: Paul
+    affiliation: Quantova
+repository-code: https://github.com/Quantova/Q-Crypto
+url: https://quantova.org
+license: Apache-2.0
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - ML-DSA
+  - SLH-DSA
+  - FIPS 203
+  - FIPS 204
+  - FIPS 205
