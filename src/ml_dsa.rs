@@ -1017,7 +1017,7 @@ fn verify_with_mu(pk: &PublicKey, mu: &[u8], sig: &Signature) -> bool {
             z_norm = z_norm.max(c.abs());
         }
     }
-    if z_norm >= GAMMA1 - BETA {
+    if z_norm == 0 || z_norm >= GAMMA1 - BETA {
         return false;
     }
 
@@ -1091,15 +1091,23 @@ pub fn public_key_is_degenerate(pk: &PublicKey) -> bool {
 
 fn t1_row_is_weak(row: &Poly) -> bool {
     let q = i64::from(Q);
+    let centered = |value: i64| {
+        let v = value.rem_euclid(q);
+        if v > q / 2 {
+            q - v
+        } else {
+            v
+        }
+    };
     let mut magnitudes: Vec<i64> = row
         .iter()
         .map(|&c| {
-            let v = (i64::from(c) << D) % q;
-            if v > q / 2 {
-                q - v
-            } else {
-                v
-            }
+            let base = i64::from(c) << D;
+            [1i64, 2, 4]
+                .iter()
+                .map(|&multiple| centered(base.saturating_mul(multiple)))
+                .min()
+                .unwrap_or(0)
         })
         .collect();
     magnitudes.select_nth_unstable_by(TAU - 1, |a, b| b.cmp(a));
